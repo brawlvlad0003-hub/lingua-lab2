@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LINGUA LAB — Курсы иностранных языков</title>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --surface-soft: #eef2f6;
+      --text: #18202a;
+      --muted: #5c6878;
+      --line: #d6dde6;
+      --steel: #4a5868;
+      --accent: #1677ff;
+      --accent-hover: #0f62d6;
+      --accent-soft: rgba(22, 119, 255, 0.08);
+      --success: #15803d;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(24, 32, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(243, 245, 248, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 16px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--steel);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--steel);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--steel);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 4.4vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .hero-media {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .media-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 6px 4px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 40px 0;
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      font-size: 26px;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Visual cards */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .info-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .info-card-body {
+      padding: 18px;
+    }
+
+    .info-card-body h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .info-card-body p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Calculator */
+    .calc-wrap {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .calc-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .step-block {
+      margin-bottom: 24px;
+    }
+
+    .step-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--steel);
+      color: #fff;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .option-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 11px;
+      padding: 13px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-card:hover {
+      border-color: var(--steel);
+    }
+
+    .option-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .option-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .option-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .addon-hint {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--success);
+      margin-left: 6px;
+    }
+
+    .addon-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .addon-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px 14px;
+      cursor: pointer;
+      background: var(--surface);
+      transition: all 0.15s ease;
+    }
+
+    .addon-item:hover {
+      border-color: var(--steel);
+    }
+
+    .addon-item.checked {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .addon-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .addon-left input {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .addon-price {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--steel);
+      white-space: nowrap;
+    }
+
+    /* Summary card */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 90px;
+    }
+
+    .summary-card h3 {
+      font-size: 18px;
+      margin-bottom: 16px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--surface-soft);
+      font-size: 14px;
+    }
+
+    .summary-row span:first-child {
+      color: var(--muted);
+    }
+
+    .summary-row span:last-child {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .discount-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--success);
+      font-weight: 600;
+      min-height: 18px;
+    }
+
+    .total-box {
+      margin: 14px 0 18px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+    }
+
+    .total-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .total-price {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .total-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 13px 18px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0;
+      margin-top: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 32, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(24, 32, 42, 0.2);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-top h3 {
+      font-size: 18px;
+    }
+
+    .close-btn {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .modal-summary {
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      color: var(--steel);
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .success-msg {
+      display: none;
+      padding: 14px;
+      border-radius: 10px;
+      background: rgba(21, 128, 61, 0.1);
+      color: var(--success);
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .calc-wrap,
+      .visual-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .options-grid,
+      .options-grid.two-col,
+      .addon-list,
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-media img {
+        height: 240px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-mark">LL</span>
+        <span>LINGUA LAB</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#about">О школе</a>
+        <a href="#calculator">Калькулятор курса</a>
+      </nav>
+      <button type="button" class="btn btn-primary" data-open-modal>Пробный урок</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">Английский • Немецкий • Испанский</div>
+          <h1>Иностранные языки с упором на живую речь</h1>
+          <p>
+            Понятная программа без зубрёжки скучных правил: подбираем формат под цель,
+            сразу рассчитываем стоимость обучения и помогаем заговорить увереннее.
+          </p>
+          <div class="hero-actions">
+            <a href="#calculator" class="btn btn-primary">Рассчитать стоимость</a>
+            <button type="button" class="btn btn-ghost" data-open-modal>Записаться на вводный тест</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-card">
+              <div class="stat-val">от 4 800 ₽</div>
+              <div class="stat-label">за 4 занятия в месяце</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">до 6 чел.</div>
+              <div class="stat-label">в мини-группе</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">-10%</div>
+              <div class="stat-label">при выборе от 2 опций</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img src="img/classroom.jpg" alt="Светлый учебный класс школы LINGUA LAB" />
+          <div class="media-caption">
+            <span>Светлые аудитории и удобный график</span>
+            <strong>Очно и онлайн</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>Как устроено обучение</h2>
+          <p>Чёткий план занятий, опытные преподаватели и комфортная атмосфера для разных возрастов</p>
+        </div>
+        <div class="visual-grid">
+          <article class="info-card">
+            <img src="img/classroom.jpg" alt="Учебный класс с доской и партами" />
+            <div class="info-card-body">
+              <h3>Продуманные аудитории</h3>
+              <p>Тихое пространство, маркерная доска и всё необходимое для практики лексики и диалогов.</p>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <img src="img/teacher.png" alt="Преподаватель проводит занятие" />
+            <div class="info-card-body">
+              <h3>Сильные преподаватели</h3>
+              <p>Объясняем сложные темы простыми примерами и сразу закрепляем их в живой разговорной практике.</p>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <img src="img/students.jpg" alt="Ученики на занятии в языковой школе" />
+            <div class="info-card-body">
+              <h3>Живая практика в группе</h3>
+              <p>Поддерживающая среда для детей, школьников и взрослых — без страха ошибиться при ответе.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <h2>Калькулятор обучения</h2>
+          <p>Соберите подходящий вариант и сразу посмотрите стоимость за месяц</p>
+        </div>
+
+        <div class="calc-wrap">
+          <div class="calc-panel">
+            <div class="step-block">
+              <div class="step-title">
+                <span class="step-num">1</span>
+                <span>Выберите язык</span>
+              </div>
+              <div class="options-grid" id="langGroup">
+                <button type="button" class="option-card active" data-lang="Английский" data-mult="1.0">
+                  <div class="option-name">Английский</div>
+                  <div class="option-sub">Базовый тариф (×1.0)</div>
+                </button>
+                <button type="button" class="option-card" data-lang="Немецкий" data-mult="1.1">
+                  <div class="option-name">Немецкий</div>
+                  <div class="option-sub">Для работы и учёбы (×1.1)</div>
+                </button>
+                <button type="button" class="option-card" data-lang="Испанский" data-mult="1.05">
+                  <div class="option-name">Испанский</div>
+                  <div class="option-sub">Живая речь и поездки (×1.05)</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-title">
+                <span class="step-num">2</span>
+                <span>Формат занятий (на 4 урока / мес.)</span>
+              </div>
+              <div class="options-grid" id="formatGroup">
+                <button type="button" class="option-card active" data-format="Мини-группа" data-base="4800" data-mins="60 мин">
+                  <div class="option-name">Мини-группа</div>
+                  <div class="option-sub">от 4 800 ₽ • 60 мин</div>
+                </button>
+                <button type="button" class="option-card" data-format="Индивидуально" data-base="8400" data-mins="60 мин">
+                  <div class="option-name">Индивидуально</div>
+                  <div class="option-sub">от 8 400 ₽ • 60 мин</div>
+                </button>
+                <button type="button" class="option-card" data-format="Интенсив 2x" data-base="11200" data-mins="8 уроков">
+                  <div class="option-name">Интенсив 2x</div>
+                  <div class="option-sub">от 11 200 ₽ • 8 уроков</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-title">
+                <span class="step-num">3</span>
+                <span>Дополнительные опции <span class="addon-hint">(от 2 опций — скидка 10%!)</span></span>
+              </div>
+              <div class="addon-list" id="addonList">
+                <label class="addon-item">
+                  <span class="addon-left">
+                    <input type="checkbox" value="Разговорный клуб" data-price="1800" />
+                    <span>Разговорный клуб</span>
+                  </span>
+                  <span class="addon-price">+1 800 ₽</span>
+                </label>
+
+                <label class="addon-item">
+                  <span class="addon-left">
+                    <input type="checkbox" value="Проверка домашних заданий" data-price="1200" />
+                    <span>Проверка ДЗ</span>
+                  </span>
+                  <span class="addon-price">+1 200 ₽</span>
+                </label>
+
+                <label class="addon-item">
+                  <span class="addon-left">
+                    <input type="checkbox" value="Учебные материалы" data-price="1500" />
+                    <span>Материалы</span>
+                  </span>
+                  <span class="addon-price">+1 500 ₽</span>
+                </label>
+
+                <label class="addon-item">
+                  <span class="addon-left">
+                    <input type="checkbox" value="Тест уровня и план" data-price="900" />
+                    <span>Тест и план</span>
+                  </span>
+                  <span class="addon-price">+900 ₽</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="summary-card">
+            <h3>Ваш расчёт</h3>
+            <div class="summary-row">
+              <span>Язык:</span>
+              <span id="sumLang">Английский</span>
+            </div>
+            <div class="summary-row">
+              <span>Формат:</span>
+              <span id="sumFormat">Мини-группа</span>
+            </div>
+            <div class="summary-row">
+              <span>Опции:</span>
+              <span id="sumAddons">Не выбраны</span>
+            </div>
+
+            <div class="discount-note" id="discountNote"></div>
+
+            <div class="total-box">
+              <div class="total-label">Итого за месяц</div>
+              <div class="total-price" id="totalPrice">4 800 ₽</div>
+              <div class="total-meta" id="totalMeta">Длительность занятия: 60 мин</div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" data-open-modal>
+              Зафиксировать цену и записаться
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 LINGUA LAB • Курсы иностранных языков</div>
+  </footer>
+
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-top">
+        <h3 id="modalTitle">Запись на пробный урок</h3>
+        <button type="button" class="close-btn" id="closeModal" aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="modal-summary" id="modalSummary"></div>
+      <form id="bookingForm">
+        <div class="form-group">
+          <label for="userName">Ваше имя</label>
+          <input type="text" id="userName" placeholder="Например, Артём" required />
+        </div>
+        <div class="form-group">
+          <label for="userContact">Телефон или Telegram</label>
+          <input type="text" id="userContact" placeholder="+7 (999) 000-00-00" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Отправить заявку</button>
+        <div class="success-msg" id="successMsg">
+          Заявка оформлена! Мы свяжемся с вами и подберём удобное время.
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const langButtons = document.querySelectorAll('#langGroup .option-card');
+      const formatButtons = document.querySelectorAll('#formatGroup .option-card');
+      const addonCheckboxes = document.querySelectorAll('#addonList input[type="checkbox"]');
+
+      const sumLang = document.getElementById('sumLang');
+      const sumFormat = document.getElementById('sumFormat');
+      const sumAddons = document.getElementById('sumAddons');
+      const discountNote = document.getElementById('discountNote');
+      const totalPriceEl = document.getElementById('totalPrice');
+      const totalMetaEl = document.getElementById('totalMeta');
+      const modalSummary = document.getElementById('modalSummary');
+
+      const modal = document.getElementById('bookingModal');
+      const closeModalBtn = document.getElementById('closeModal');
+      const bookingForm = document.getElementById('bookingForm');
+      const successMsg = document.getElementById('successMsg');
+
+      let currentState = {
+        lang: 'Английский',
+        mult: 1.0,
+        format: 'Мини-группа',
+        base: 4800,
+        mins: '60 мин',
+        addons: [],
+        total: 4800,
+        hasDiscount: false
+      };
+
+      function formatRub(num) {
+        return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+      }
+
+      function recalculate() {
+        const selectedAddons = [];
+        let addonsSum = 0;
+
+        addonCheckboxes.forEach((cb) => {
+          const item = cb.closest('.addon-item');
+          if (cb.checked) {
+            item.classList.add('checked');
+            selectedAddons.push(cb.value);
+            addonsSum += Number(cb.dataset.price || 0);
+          } else {
+            item.classList.remove('checked');
+          }
+        });
+
+        const subtotal = currentState.base * currentState.mult + addonsSum;
+        const hasDiscount = selectedAddons.length >= 2;
+        const finalTotal = hasDiscount ? subtotal * 0.9 : subtotal;
+
+        currentState.addons = selectedAddons;
+        currentState.total = Math.round(finalTotal);
+        currentState.hasDiscount = hasDiscount;
+
+        sumLang.textContent = currentState.lang;
+        sumFormat.textContent = currentState.format;
+        sumAddons.textContent = selectedAddons.length ? selectedAddons.join(', ') : 'Не выбраны';
+        totalPriceEl.textContent = formatRub(currentState.total);
+        totalMetaEl.textContent = 'Формат: ' + currentState.mins + (hasDiscount ? ' • Скидка 10% применена' : '');
+        discountNote.textContent = hasDiscount ? 'Скидка 10% за выбор от 2 доп. опций активна' : '';
+
+        modalSummary.textContent =
+          currentState.lang +
+          ' • ' +
+          currentState.format +
+          ' • Итого: ' +
+          formatRub(currentState.total) +
+          '/мес.';
+      }
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          langButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentState.lang = btn.dataset.lang;
+          currentState.mult = Number(btn.dataset.mult || 1);
+          recalculate();
+        });
+      });
+
+      formatButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          formatButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentState.format = btn.dataset.format;
+          currentState.base = Number(btn.dataset.base || 0);
+          currentState.mins = btn.dataset.mins || '';
+          recalculate();
+        });
+      });
+
+      addonCheckboxes.forEach((cb) => {
+        cb.addEventListener('change', recalculate);
+      });
+
+      document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          successMsg.style.display = 'none';
+          bookingForm.reset();
+          recalculate();
+          modal.classList.add('open');
+          modal.setAttribute('aria-hidden', 'false');
+        });
+      });
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      closeModalBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        successMsg.style.display = 'block';
+      });
+
+      recalculate();
+    })();
+  </script>
+</body>
+</html>
